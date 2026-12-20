@@ -243,11 +243,19 @@
         <!-- Right Column: Formularz kontaktowy -->
         <div class="w-full rounded-3xl border border-neutral-800/20 bg-[#f9f9f7] p-6 md:p-8 shadow-sm">
           <h3 class="text-lg md:text-xl font-medium tracking-wide mb-5 text-center md:text-left">Wyślij szybką wiadomość</h3>
-          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4 text-left">
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleContactSubmit(event)" class="space-y-4 text-left">
+            <!-- Ustawienia Web3Forms -->
+            <input type="hidden" name="access_key" value="77bea8f4-cb8c-4f5f-905c-b47f5ce1db2b">
+            <input type="hidden" name="subject" value="Nowe zapytanie ze strony PROJEKT TATRY">
+            <input type="hidden" name="from_name" value="Strona PROJEKT TATRY">
+            <!-- Ukryte pole antyspamowe (musi zostać puste) -->
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
             <div>
               <label for="senderName" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">IMIĘ I NAZWISKO</label>
               <input
                 id="senderName"
+                name="name"
                 type="text"
                 required
                 placeholder="np. Jan Kowalski"
@@ -256,12 +264,24 @@
             </div>
 
             <div>
-              <label for="senderContact" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">NUMER TELEFONU / E-MAIL</label>
+              <label for="senderEmail" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">E-MAIL</label>
               <input
-                id="senderContact"
-                type="text"
+                id="senderEmail"
+                name="email"
+                type="email"
                 required
-                placeholder="Twój telefon lub mail"
+                placeholder="Twój adres e-mail"
+                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors"
+              >
+            </div>
+
+            <div>
+              <label for="senderPhone" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">NUMER TELEFONU (OPCJONALNIE)</label>
+              <input
+                id="senderPhone"
+                name="phone"
+                type="tel"
+                placeholder="np. 600 000 000"
                 class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors"
               >
             </div>
@@ -270,6 +290,7 @@
               <label for="senderMessage" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">WIADOMOŚĆ</label>
               <textarea
                 id="senderMessage"
+                name="message"
                 rows="4"
                 required
                 placeholder="Dzień dobry, chciałbym zapytać o makietę..."
@@ -279,12 +300,16 @@
 
             <div class="pt-1">
               <button
+                id="contactSubmit"
                 type="submit"
-                class="w-full py-2.5 px-6 rounded-full border border-neutral-800 text-sm tracking-wider uppercase text-neutral-900 hover:bg-neutral-800 hover:text-white transition-all duration-200 cursor-pointer"
+                class="w-full py-2.5 px-6 rounded-full border border-neutral-800 text-sm tracking-wider uppercase text-neutral-900 hover:bg-neutral-800 hover:text-white transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Wyślij wiadomość mailową
               </button>
             </div>
+
+            <!-- Komunikat o wyniku wysyłki -->
+            <p id="contactResult" class="hidden text-center text-sm rounded-2xl px-4 py-3"></p>
           </form>
         </div>
       </div>
@@ -403,23 +428,43 @@
       }
     }
 
-    // Contact Form Submission via mailto
-    function handleContactSubmit(event) {
+    // Contact Form Submission via Web3Forms (wysyłka na e-mail bez przeładowania strony)
+    async function handleContactSubmit(event) {
       event.preventDefault();
-      const name = document.getElementById('senderName').value.trim();
-      const contact = document.getElementById('senderContact').value.trim();
-      const message = document.getElementById('senderMessage').value.trim();
+      const form = event.target;
+      const btn = document.getElementById('contactSubmit');
+      const result = document.getElementById('contactResult');
+      const defaultText = btn.textContent.trim();
 
-      const subject = encodeURIComponent(`Zapytanie PROJEKT TATRY — ${name}`);
-      const body = encodeURIComponent(
-        `Imię i nazwisko: ${name}
-Kontakt: ${contact}
+      function showResult(ok, msg) {
+        result.textContent = msg;
+        result.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+        result.classList.add(...(ok ? ['bg-green-100', 'text-green-800'] : ['bg-red-100', 'text-red-800']));
+      }
 
-Wiadomość:
-${message}`
-      );
+      btn.disabled = true;
+      btn.textContent = 'Wysyłanie...';
+      result.classList.add('hidden');
 
-      window.location.href = `mailto:biperson@gmail.com?subject=${subject}&body=${body}`;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        const data = await response.json();
+        if (response.ok && data.success) {
+          showResult(true, 'Dziękujemy! Wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe.');
+          form.reset();
+        } else {
+          showResult(false, 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+        }
+      } catch (err) {
+        showResult(false, 'Błąd połączenia. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultText;
+      }
     }
   </script>
 </body>
