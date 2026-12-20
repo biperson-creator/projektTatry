@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJEKT TATRY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'Roxborough CF';
+      src: local('Roxborough CF'), local('RoxboroughCF');
+      font-display: swap;
+    }
+
+    /* Fallbacks with similar elegant serif proportions */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&display=swap');
+
+    body, button, input, select, textarea {
+      font-family: 'Roxborough CF', 'Cormorant Garamond', 'Cinzel', serif;
+    }
+
+    /* Ornament SVG Masks */
+    .ornament-left {
+      width: 42px;
+      height: 14px;
+      background-color: #111;
+      display: inline-block;
+      mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
+    }
+
+    .ornament-right {
+      width: 42px;
+      height: 14px;
+      background-color: #111;
+      display: inline-block;
+      transform: scaleX(-1);
+      mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
+    }
+
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1.2s ease-in-out;
+      opacity: 0;
+    }
+
+    .hero-bg-slide.active {
+      opacity: 1;
+    }
+
+    .hero-container:hover .hero-img-content {
+      transform: scale(1.05);
+      filter: brightness(1.15) contrast(0.92);
+    }
+
+    .hero-container:hover .hero-overlay-text {
+      opacity: 1;
+    }
+
+    .product-card-img-wrap:hover .product-overlay-text {
+      opacity: 1;
+    }
+
+    .product-card-img-wrap:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.1) contrast(0.95);
+    }
+
+    .product-details {
+      font-size: 14.4px;
+    }
+
+    .product-shipping {
+      font-size: 15.6px;
+    }
+
+    .product-price {
+      font-size: 20.8px;
+    }
+
+    .product-price-amount {
+      font-size: 23.4px;
+    }
+
+    .product-price-tax {
+      font-size: 15.6px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f4f2] text-neutral-900 min-h-screen flex flex-col justify-between selection:bg-neutral-300">
+
+  <!-- MAIN WRAPPER CONTAINER -->
+  <div class="max-w-[1300px] w-full mx-auto px-4 md:px-8 py-6 flex-grow flex flex-col">
+
+    <!-- TOP HEADER & NAVIGATION -->
+    <header class="flex flex-col md:flex-row items-center justify-between gap-4 py-4 mb-4">
+      <!-- Left Pill Buttons -->
+      <nav class="flex items-center gap-3">
+        <a href="#makiety" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200">MAKIETY</a>
+        <a href="#kontakt" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200">KONTAKT</a>
+      </nav>
+
+      <!-- Right Header Title with Ornaments -->
+      <div class="flex items-center gap-3">
+        <span class="ornament-left"></span>
+        <h1 class="text-3xl md:text-4xl tracking-widest font-normal uppercase">PROJEKT TATRY</h1>
+        <span class="ornament-right"></span>
+      </div>
+    </header>
+
+    <!-- MAIN HERO BANNER SECTION -->
+    <section class="mb-12">
+      <div id="heroBanner" onclick="openGallery('all', 0)" class="hero-container relative w-full h-[380px] sm:h-[460px] md:h-[520px] rounded-3xl overflow-hidden cursor-pointer group shadow-sm bg-neutral-300">
+        <!-- Background Slides -->
+        <div class="hero-img-content absolute inset-0 transition-all duration-700 ease-out">
+          <div class="hero-bg-slide active" style="background-image: url('L_1.jpg');"></div>
+          <div class="hero-bg-slide" style="background-image: url('S_1.jpg');"></div>
+          <div class="hero-bg-slide" style="background-image: url('L_4.jpg');"></div>
+          <div class="hero-bg-slide" style="background-image: url('S_8.jpg');"></div>
+          <div class="hero-bg-slide" style="background-image: url('L_5.jpg');"></div>
+        </div>
+
+        <!-- Fog / Mist Layer overlay on hover -->
+        <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+
+        <!-- Center "Galeria" overlay text -->
+        <div class="hero-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none">
+          <span class="text-2xl md:text-3xl tracking-widest font-normal text-neutral-900 bg-white/70 backdrop-blur-md px-8 py-3 rounded-full shadow-md">Galeria</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: MAKIETY (2 PRODUCTS: S & L) -->
+    <section id="makiety" class="mb-16 scroll-mt-6">
+      <!-- Section Divider Title -->
+      <div class="flex items-center justify-center gap-4 mb-8">
+        <span class="ornament-left"></span>
+        <h2 class="text-2xl md:text-3xl tracking-widest font-normal uppercase">MAKIETY</h2>
+        <span class="ornament-right"></span>
+      </div>
+
+      <!-- Products Grid (2 Symmetrical Columns) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+        
+        <!-- PRODUCT 1: Tatry S -->
+        <div class="flex flex-col items-center text-center justify-between">
+          <div class="w-full flex flex-col items-center">
+            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3">Tatry S</h3>
+            <div onclick="openGallery('S', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
+              <img src="S_1.jpg" alt="Tatry S" class="w-full h-full object-cover transition-all duration-500">
+              <div class="product-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none bg-white/15">
+                <span class="text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow">Galeria</span>
+              </div>
+            </div>
+            <div class="product-details text-neutral-600 leading-relaxed mb-4 max-w-sm text-left">
+              <p class="font-medium mb-1.5 text-center">Szczegóły produktu:</p>
+              <ul class="space-y-1">
+                <li>- Wymiary makiety po złożeniu: 525 &times; 175 mm</li>
+                <li>- Konstrukcja: 3 precyzyjnie dopasowane moduły</li>
+                <li>- Wymiar pojedynczego modułu: 175 &times; 175 mm</li>
+                <li>- Technologia wykonania: druk 3D, materiał PLA</li>
+                <li>- Obszar odwzorowania: 20 &times; 60 km</li>
+                <li>- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu</li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex flex-col items-center pt-2">
+            <p class="product-shipping font-semibold tracking-wider uppercase mb-1">WYSYŁKA W CENIE</p>
+            <p class="product-price font-medium">CENA: <span class="product-price-amount">220 PLN</span> <span class="product-price-tax text-neutral-500 font-normal">brutto</span></p>
+          </div>
+        </div>
+
+        <!-- PRODUCT 2: Tatry L -->
+        <div class="flex flex-col items-center text-center justify-between">
+          <div class="w-full flex flex-col items-center">
+            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3">Tatry L</h3>
+            <div onclick="openGallery('L', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
+              <img src="L_1.jpg" alt="Tatry L" class="w-full h-full object-cover transition-all duration-500">
+              <div class="product-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none bg-white/15">
+                <span class="text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow">Galeria</span>
+              </div>
+            </div>
+            <div class="product-details text-neutral-600 leading-relaxed mb-4 max-w-sm text-left">
+              <p class="font-medium mb-1.5 text-center">Szczegóły produktu:</p>
+              <ul class="space-y-1">
+                <li>- Wymiary makiety po złożeniu: 1050 &times; 350 mm</li>
+                <li>- Konstrukcja: 12 precyzyjnie dopasowanych modułów</li>
+                <li>- Wymiar pojedynczego modułu: 175 &times; 175 mm</li>
+                <li>- Podstawa: sztywna płyta o wymiarach 1210 &times; 510 &times; 18 mm</li>
+                <li>- Wykończenie podstawy: elegancki kolor czarny aksamit</li>
+                <li>- Technologia wykonania: druk 3D, materiał PLA</li>
+                <li>- Obszar odwzorowania: 20 &times; 60 km</li>
+                <li>- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu</li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex flex-col items-center pt-2">
+            <p class="product-shipping font-semibold tracking-wider uppercase mb-1">WYSYŁKA W CENIE</p>
+            <p class="product-price font-medium">CENA: <span class="product-price-amount">850 PLN</span> <span class="product-price-tax text-neutral-500 font-normal">brutto</span></p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: KONTAKT -->
+    <section id="kontakt" class="mb-12 pt-6 scroll-mt-6">
+      <div class="flex items-center justify-center gap-4 mb-8">
+        <span class="ornament-left"></span>
+        <h2 class="text-2xl md:text-3xl tracking-widest font-normal uppercase">KONTAKT</h2>
+        <span class="ornament-right"></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto items-start">
+        <!-- Left Column: Dane kontaktowe -->
+        <div class="flex flex-col items-center md:items-start text-center md:text-left text-xs md:text-sm leading-relaxed text-neutral-800 space-y-2 pt-2">
+          <p class="font-medium text-base mb-1">Dane kontaktowe:</p>
+          <p>Piotrk Kacprzyk Grafika 3D</p>
+          <p>ul. Romualda Mielczarskiego 15/17 lok. 10</p>
+          <p>95-100 Zgierz</p>
+          <p>NIP: 7322075786</p>
+          <p class="pt-2">tel: <a href="tel:+48609779360" class="hover:underline">609 779 360</a></p>
+          <p>mail: <a href="mailto:biperson@gmail.com" class="hover:underline">biperson@gmail.com</a></p>
+        </div>
+
+        <!-- Right Column: Formularz kontaktowy -->
+        <div class="w-full rounded-3xl border border-neutral-800/20 bg-[#f9f9f7] p-6 md:p-8 shadow-sm">
+          <h3 class="text-lg md:text-xl font-medium tracking-wide mb-5 text-center md:text-left">Wyślij szybką wiadomość</h3>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4 text-left">
+            <div>
+              <label for="senderName" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">IMIĘ I NAZWISKO</label>
+              <input
+                id="senderName"
+                type="text"
+                required
+                placeholder="np. Jan Kowalski"
+                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors"
+              >
+            </div>
+
+            <div>
+              <label for="senderContact" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">NUMER TELEFONU / E-MAIL</label>
+              <input
+                id="senderContact"
+                type="text"
+                required
+                placeholder="Twój telefon lub mail"
+                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors"
+              >
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">WIADOMOŚĆ</label>
+              <textarea
+                id="senderMessage"
+                rows="4"
+                required
+                placeholder="Dzień dobry, chciałbym zapytać o makietę..."
+                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors resize-y"
+              ></textarea>
+            </div>
+
+            <div class="pt-1">
+              <button
+                type="submit"
+                class="w-full py-2.5 px-6 rounded-full border border-neutral-800 text-sm tracking-wider uppercase text-neutral-900 hover:bg-neutral-800 hover:text-white transition-all duration-200 cursor-pointer"
+              >
+                Wyślij wiadomość mailową
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FULLSCREEN GALLERY MODAL -->
+  <div id="galleryModal" class="fixed inset-0 bg-black/90 z-50 hidden flex-col justify-between p-4 md:p-8 backdrop-blur-sm" onclick="closeGalleryOnBackdrop(event)">
+    <!-- Top Bar with Close Button -->
+    <div class="flex justify-between items-center text-white w-full max-w-6xl mx-auto">
+      <span id="galleryTitle" class="text-lg tracking-widest uppercase">Galeria Zdjęć</span>
+      <button onclick="closeGallery()" class="text-white hover:text-neutral-300 text-3xl font-light px-3 py-1 cursor-pointer">&times;</button>
+    </div>
+
+    <!-- Main Active Image -->
+    <div class="flex-grow flex items-center justify-center my-4 overflow-hidden">
+      <img id="galleryActiveImg" src="" alt="Galeria" class="max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300">
+    </div>
+
+    <!-- Bottom Thumbnail Navigation Carousel -->
+    <div class="w-full max-w-6xl mx-auto overflow-x-auto py-2">
+      <div id="galleryThumbnails" class="flex justify-start md:justify-center items-center gap-3 min-w-max mx-auto px-4">
+        <!-- Thumbnails generated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dedykowane biblioteki zdjęć dla poszczególnych makiet
+    const galleries = {
+      S: {
+        title: 'Galeria — Tatry S',
+        images: [
+          'S_1.jpg', 'S_2.jpg', 'S_3.jpg', 'S_4.jpg', 'S_5.jpg',
+          'S_6.jpg', 'S_7.jpg', 'S_8.jpg', 'S_9.jpg', 'S_10.jpg',
+          'S_11.jpg', 'S_12.jpg', 'S_13.jpg', 'S_14.jpg', 'S_15.jpeg'
+        ]
+      },
+      L: {
+        title: 'Galeria — Tatry L',
+        images: [
+          'L_1.jpg', 'L_2.jpg', 'L_3.jpg', 'L_4.jpg', 'L_5.jpg',
+          'L_6.jpg', 'L_7.jpg', 'L_8.jpg', 'L_9.jpg', 'L_10.jpg',
+          'L_11.jpeg'
+        ]
+      },
+      all: {
+        title: 'Galeria — Projekt Tatry',
+        images: [
+          'L_1.jpg', 'S_1.jpg', 'L_2.jpg', 'S_2.jpg', 'L_3.jpg',
+          'S_3.jpg', 'L_4.jpg', 'S_4.jpg', 'L_5.jpg', 'S_5.jpg',
+          'L_6.jpg', 'S_6.jpg', 'L_7.jpg', 'S_7.jpg', 'L_8.jpg',
+          'S_8.jpg', 'L_9.jpg', 'S_9.jpg', 'L_10.jpg', 'S_10.jpg',
+          'S_11.jpg', 'S_12.jpg', 'S_13.jpg', 'S_14.jpg', 'S_15.jpeg',
+          'L_11.jpeg'
+        ]
+      }
+    };
+
+    let currentGalleryKey = 'all';
+    let currentGalleryIndex = 0;
+
+    // Automatic Hero Fading Slideshow
+    let currentHeroSlide = 0;
+    const heroSlides = document.querySelectorAll('.hero-bg-slide');
+    if (heroSlides.length > 0) {
+      setInterval(() => {
+        heroSlides[currentHeroSlide].classList.remove('active');
+        currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+        heroSlides[currentHeroSlide].classList.add('active');
+      }, 4000);
+    }
+
+    // Gallery Modal Functions
+    function openGallery(galleryKey, index) {
+      currentGalleryKey = galleryKey;
+      currentGalleryIndex = index;
+
+      const galleryData = galleries[currentGalleryKey] || galleries.all;
+      const images = galleryData.images;
+
+      const modal = document.getElementById('galleryModal');
+      const titleEl = document.getElementById('galleryTitle');
+      const activeImg = document.getElementById('galleryActiveImg');
+      const thumbsContainer = document.getElementById('galleryThumbnails');
+
+      titleEl.textContent = galleryData.title;
+      activeImg.src = images[currentGalleryIndex];
+      thumbsContainer.innerHTML = '';
+
+      images.forEach((imgUrl, idx) => {
+        const thumb = document.createElement('img');
+        thumb.src = imgUrl;
+        thumb.className = `w-20 h-14 object-cover rounded-xl cursor-pointer border-2 transition-all flex-shrink-0 ${idx === currentGalleryIndex ? 'border-white scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
+        thumb.onclick = (e) => {
+          e.stopPropagation();
+          openGallery(currentGalleryKey, idx);
+        };
+        thumbsContainer.appendChild(thumb);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGallery() {
+      const modal = document.getElementById('galleryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeGalleryOnBackdrop(e) {
+      if (e.target.id === 'galleryModal') {
+        closeGallery();
+      }
+    }
+
+    // Contact Form Submission via mailto
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const contact = document.getElementById('senderContact').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      const subject = encodeURIComponent(`Zapytanie PROJEKT TATRY — ${name}`);
+      const body = encodeURIComponent(
+        `Imię i nazwisko: ${name}
+Kontakt: ${contact}
+
+Wiadomość:
+${message}`
+      );
+
+      window.location.href = `mailto:biperson@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
