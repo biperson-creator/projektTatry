@@ -74,9 +74,17 @@
       opacity: 1;
     }
 
-    .product-card-img-wrap:hover img {
+    .product-card-img-wrap:hover img,
+    .product-card-img-wrap:hover .draft-graphic {
       transform: scale(1.05);
-      filter: brightness(1.1) contrast(0.95);
+      filter: brightness(1.06) contrast(0.97);
+    }
+
+    .draft-grid {
+      background-image:
+        linear-gradient(to right, rgba(23, 23, 23, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 23, 23, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
     }
 
     .product-details {
@@ -116,15 +124,15 @@
 <body class="bg-[#f4f4f2] text-neutral-900 min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-neutral-300">
 
   <!-- MAIN WRAPPER CONTAINER -->
-  <div class="max-w-[1300px] w-full mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6 flex-grow flex flex-col">
+  <div class="max-w-[1300px] w-full mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6 flex-grow flex flex-col items-center">
 
     <!-- TOP HEADER & NAVIGATION -->
-    <header class="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 py-3 sm:py-4 mb-3 sm:mb-4">
+    <header class="w-full flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 py-3 sm:py-4 mb-3 sm:mb-4">
       <!-- Top Row on Mobile: Title + Language Switcher + Mobile Menu Button -->
-      <div class="w-full md:w-auto flex items-center justify-between md:justify-start gap-3 md:order-2">
+      <div class="w-full md:w-auto flex items-center justify-between md:justify-center gap-3 md:order-2">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <span class="ornament-left"></span>
-          <h1 class="text-xl sm:text-3xl md:text-4xl tracking-widest font-normal uppercase truncate">Project Paperology</h1>
+          <h1 class="text-xl sm:text-3xl md:text-4xl tracking-widest font-normal uppercase truncate text-center">Project Paperology</h1>
           <span class="ornament-right"></span>
         </div>
 
@@ -171,7 +179,7 @@
       </div>
 
       <!-- Desktop Navigation + Language Switcher -->
-      <div class="hidden md:flex items-center gap-4 md:order-1">
+      <div class="hidden md:flex items-center justify-center gap-4 md:order-1">
         <nav class="flex items-center gap-3">
           <a href="#makiety" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200" data-i18n="nav_models">MAKIETY</a>
           <a href="#kontakt" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200" data-i18n="nav_contact">KONTAKT</a>
@@ -214,7 +222,7 @@
     </header>
 
     <!-- MAIN HERO BANNER SECTION -->
-    <section class="mb-10 sm:mb-12">
+    <section class="w-full mb-10 sm:mb-12 flex justify-center">
       <div id="heroBanner" onclick="openGallery('all', 0)" class="hero-container relative w-full h-[260px] sm:h-[400px] md:h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer group shadow-sm bg-neutral-300">
         <!-- Background Slides -->
         <div class="hero-img-content absolute inset-0 transition-all duration-700 ease-out">
@@ -235,31 +243,31 @@
       </div>
     </section>
 
-    <!-- SECTION 1: MAKIETY (2 PRODUCTS: S & L) -->
-    <section id="makiety" class="mb-14 sm:mb-16 scroll-mt-20">
+    <!-- SECTION 1: MAKIETY (3 PRODUCTS: S, L & XL) -->
+    <section id="makiety" class="w-full mb-14 sm:mb-16 scroll-mt-20 flex flex-col items-center">
       <!-- Section Divider Title -->
       <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <span class="ornament-left"></span>
-        <h2 class="text-xl sm:text-2xl md:text-3xl tracking-widest font-normal uppercase" data-i18n="nav_models">MAKIETY</h2>
+        <h2 class="text-xl sm:text-2xl md:text-3xl tracking-widest font-normal uppercase text-center" data-i18n="nav_models">MAKIETY</h2>
         <span class="ornament-right"></span>
       </div>
 
-      <!-- Products Grid (2 Symmetrical Columns) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto">
+      <!-- Products Grid (3 Symmetrical Centered Columns on Desktop) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 w-full max-w-6xl mx-auto justify-items-center">
 
         <!-- PRODUCT 1: Tatry S -->
-        <div class="flex flex-col items-center text-center justify-between bg-[#f9f9f7]/70 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-3xl border border-neutral-800/10 md:border-0">
+        <div class="w-full max-w-sm flex flex-col items-center text-center justify-between bg-[#f9f9f7]/70 lg:bg-transparent p-4 sm:p-6 lg:p-0 rounded-3xl border border-neutral-800/10 lg:border-0">
           <div class="w-full flex flex-col items-center">
-            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3" data-i18n="model_s_title">Tatry S</h3>
+            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3 text-center" data-i18n="model_s_title">Tatry S</h3>
             <div onclick="openGallery('S', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
               <img src="S_1.jpg" alt="Tatry S" data-i18n-alt="model_s_title" class="w-full h-full object-cover transition-all duration-500">
               <div class="product-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none bg-white/15">
                 <span class="text-base sm:text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow" data-i18n="gallery_cta">Galeria</span>
               </div>
             </div>
-            <div class="product-details text-neutral-600 leading-relaxed mb-4 max-w-sm text-left">
+            <div class="product-details text-neutral-600 leading-relaxed mb-4 w-full text-center">
               <p class="font-medium mb-1.5 text-center" data-i18n="details_heading">Szczegóły produktu:</p>
-              <ul class="space-y-1">
+              <ul class="space-y-1 inline-block text-left">
                 <li data-i18n="s_spec_1">- Wymiary makiety po złożeniu: 525 × 175 mm</li>
                 <li data-i18n="s_spec_2">- 3 precyzyjnie dopasowane moduły 175 × 175 mm</li>
                 <li data-i18n="s_spec_3">- Technologia wykonania: druk 3D, materiał PLA</li>
@@ -276,18 +284,18 @@
         </div>
 
         <!-- PRODUCT 2: Tatry L -->
-        <div class="flex flex-col items-center text-center justify-between bg-[#f9f9f7]/70 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-3xl border border-neutral-800/10 md:border-0">
+        <div class="w-full max-w-sm flex flex-col items-center text-center justify-between bg-[#f9f9f7]/70 lg:bg-transparent p-4 sm:p-6 lg:p-0 rounded-3xl border border-neutral-800/10 lg:border-0">
           <div class="w-full flex flex-col items-center">
-            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3" data-i18n="model_l_title">Tatry L</h3>
+            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3 text-center" data-i18n="model_l_title">Tatry L</h3>
             <div onclick="openGallery('L', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
               <img src="L_1.jpg" alt="Tatry L" data-i18n-alt="model_l_title" class="w-full h-full object-cover transition-all duration-500">
               <div class="product-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none bg-white/15">
                 <span class="text-base sm:text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow" data-i18n="gallery_cta">Galeria</span>
               </div>
             </div>
-            <div class="product-details text-neutral-600 leading-relaxed mb-4 max-w-sm text-left">
+            <div class="product-details text-neutral-600 leading-relaxed mb-4 w-full text-center">
               <p class="font-medium mb-1.5 text-center" data-i18n="details_heading">Szczegóły produktu:</p>
-              <ul class="space-y-1">
+              <ul class="space-y-1 inline-block text-left">
                 <li data-i18n="l_spec_1">- Wymiary makiety po złożeniu: 1050 × 350 mm</li>
                 <li data-i18n="l_spec_2">- Podstawa płyta EGGER U899ST9 - 1210 × 510 × 18 mm</li>
                 <li data-i18n="l_spec_3">- 12 precyzyjnie dopasowanych modułów 175 × 175 mm</li>
@@ -304,20 +312,52 @@
           </div>
         </div>
 
+        <!-- PRODUCT 3: Tatry XL (w opracowaniu) -->
+        <div class="w-full max-w-sm md:col-span-2 lg:col-span-1 flex flex-col items-center text-center justify-between bg-[#f9f9f7]/70 lg:bg-transparent p-4 sm:p-6 lg:p-0 rounded-3xl border border-neutral-800/10 lg:border-0">
+          <div class="w-full flex flex-col items-center">
+            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3 text-center" data-i18n="model_xl_title">Tatry XL</h3>
+            <div onclick="openGallery('XL', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-[#ecece8] border border-dashed border-neutral-800/35 draft-grid">
+              <div class="draft-graphic w-full h-full flex flex-col items-center justify-center p-5 transition-all duration-500">
+                <svg class="w-12 h-12 text-neutral-700 mb-2.5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 46L21 26l9 11 11-18 15 27H8z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 52h36" stroke-dasharray="3 3" />
+                  <circle cx="49" cy="17" r="7" fill="#f4f4f2" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M49 13.5v3.8l2.5 1.5" />
+                </svg>
+                <span class="px-3.5 py-1 rounded-full border border-neutral-800/30 bg-[#f9f9f7]/90 text-[11px] sm:text-xs tracking-widest uppercase text-neutral-800" data-i18n="xl_badge">
+                  W trakcie opracowania
+                </span>
+              </div>
+              <div class="product-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none bg-white/25">
+                <span class="text-base sm:text-lg tracking-widest font-normal text-neutral-900 bg-white/80 backdrop-blur-sm px-5 py-1.5 rounded-full shadow" data-i18n="gallery_cta">Galeria</span>
+              </div>
+            </div>
+            <div class="product-details text-neutral-600 leading-relaxed mb-4 w-full text-center">
+              <p class="font-medium mb-1.5 text-center" data-i18n="details_heading">Szczegóły produktu:</p>
+              <p class="italic text-neutral-700" data-i18n="xl_desc_status">Produkt w opracowaniu.</p>
+              <p class="text-xs text-neutral-500 mt-1" data-i18n="xl_desc_sub">Szczegóły wymiarów, podstawy oraz galeria zdjęć pojawią się wkrótce.</p>
+            </div>
+          </div>
+          <div class="flex flex-col items-center pt-2">
+            <p class="product-shipping font-semibold tracking-wider uppercase mb-1 text-neutral-500" data-i18n="xl_status_short">W TRAKCIE OPRACOWANIA</p>
+            <p class="product-price font-medium text-neutral-700"><span data-i18n="price_label">CENA:</span> <span class="product-price-amount" data-i18n="coming_soon">wkrótce</span></p>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- SECTION 2: KONTAKT -->
-    <section id="kontakt" class="mb-10 sm:mb-12 pt-4 sm:pt-6 scroll-mt-20">
+    <section id="kontakt" class="w-full mb-10 sm:mb-12 pt-4 sm:pt-6 scroll-mt-20 flex flex-col items-center">
       <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <span class="ornament-left"></span>
-        <h2 class="text-xl sm:text-2xl md:text-3xl tracking-widest font-normal uppercase" data-i18n="nav_contact">KONTAKT</h2>
+        <h2 class="text-xl sm:text-2xl md:text-3xl tracking-widest font-normal uppercase text-center" data-i18n="nav_contact">KONTAKT</h2>
         <span class="ornament-right"></span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto items-start">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 w-full max-w-5xl mx-auto items-center justify-items-center">
         <!-- Left Column: Dane kontaktowe -->
-        <div class="flex flex-col items-center md:items-start text-center md:text-left text-xs sm:text-sm leading-relaxed text-neutral-800 space-y-2 pt-2">
+        <div class="w-full flex flex-col items-center text-center text-xs sm:text-sm leading-relaxed text-neutral-800 space-y-2 pt-2">
           <p class="font-medium text-base mb-1" data-i18n="contact_heading">Dane kontaktowe:</p>
           <p>Piotrk Kacprzyk Grafika 3D</p>
           <p>ul. Romualda Mielczarskiego 15/17 lok. 10</p>
@@ -328,8 +368,8 @@
         </div>
 
         <!-- Right Column: Formularz kontaktowy -->
-        <div class="w-full rounded-2xl sm:rounded-3xl border border-neutral-800/20 bg-[#f9f9f7] p-5 sm:p-6 md:p-8 shadow-sm">
-          <h3 class="text-lg md:text-xl font-medium tracking-wide mb-5 text-center md:text-left" data-i18n="form_heading">Wyślij szybką wiadomość</h3>
+        <div class="w-full max-w-lg rounded-2xl sm:rounded-3xl border border-neutral-800/20 bg-[#f9f9f7] p-5 sm:p-6 md:p-8 shadow-sm">
+          <h3 class="text-lg md:text-xl font-medium tracking-wide mb-5 text-center" data-i18n="form_heading">Wyślij szybką wiadomość</h3>
           <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleContactSubmit(event)" class="space-y-4 text-left">
             <!-- Ustawienia Web3Forms -->
             <input type="hidden" name="access_key" value="77bea8f4-cb8c-4f5f-905c-b47f5ce1db2b">
@@ -419,7 +459,19 @@
 
     <!-- Main Active Image -->
     <div class="flex-grow flex items-center justify-center my-3 sm:my-4 overflow-hidden">
-      <img id="galleryActiveImg" src="" alt="Galeria" class="max-h-[65vh] sm:max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300">
+      <img id="galleryActiveImg" src="" alt="Galeria" class="hidden max-h-[65vh] sm:max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300">
+      <div id="galleryDraftPlaceholder" class="hidden w-full max-w-xl aspect-[4/3] rounded-3xl border border-dashed border-white/40 bg-[#e9e9e5] text-neutral-900 draft-grid flex-col items-center justify-center p-8 text-center shadow-2xl" onclick="event.stopPropagation()">
+        <svg class="w-16 h-16 text-neutral-800 mb-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 46L21 26l9 11 11-18 15 27H8z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 52h36" stroke-dasharray="3 3" />
+          <circle cx="49" cy="17" r="7" fill="#e9e9e5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M49 13.5v3.8l2.5 1.5" />
+        </svg>
+        <span class="px-4 py-1.5 rounded-full border border-neutral-800/30 bg-white/85 text-xs sm:text-sm tracking-widest uppercase mb-2" data-i18n="xl_badge">
+          W trakcie opracowania
+        </span>
+        <p class="text-sm text-neutral-700" data-i18n="xl_gallery_note">Materiały fotograficzne dla Tatry XL są aktualnie przygotowywane.</p>
+      </div>
     </div>
 
     <!-- Bottom Thumbnail Navigation Carousel -->
@@ -431,6 +483,8 @@
   </div>
 
   <script>
+    const DRAFT_ITEM = { type: 'draft' };
+
     // Tłumaczenia: PL, EN, SK, CS, DE (domyślnie zawsze PL, bez localStorage)
     const TRANSLATIONS = {
       pl: {
@@ -439,6 +493,13 @@
         gallery_cta: 'Galeria',
         model_s_title: 'Tatry S',
         model_l_title: 'Tatry L',
+        model_xl_title: 'Tatry XL',
+        xl_badge: 'W trakcie opracowania',
+        xl_desc_status: 'Produkt w opracowaniu.',
+        xl_desc_sub: 'Szczegóły wymiarów, podstawy oraz galeria zdjęć pojawią się wkrótce.',
+        xl_status_short: 'W TRAKCIE OPRACOWANIA',
+        xl_gallery_note: 'Materiały fotograficzne dla Tatry XL są aktualnie przygotowywane.',
+        coming_soon: 'wkrótce',
         details_heading: 'Szczegóły produktu:',
         s_spec_1: '- Wymiary makiety po złożeniu: 525 × 175 mm',
         s_spec_2: '- 3 precyzyjnie dopasowane moduły 175 × 175 mm',
@@ -476,6 +537,7 @@
         form_conn_error: 'Błąd połączenia. Spróbuj ponownie lub zadzwoń: 609 779 360.',
         gallery_s_title: 'Galeria — Tatry S',
         gallery_l_title: 'Galeria — Tatry L',
+        gallery_xl_title: 'Galeria — Tatry XL (w opracowaniu)',
         gallery_all_title: 'Galeria — Project Paperology'
       },
       en: {
@@ -484,6 +546,13 @@
         gallery_cta: 'Gallery',
         model_s_title: 'Tatra S',
         model_l_title: 'Tatra L',
+        model_xl_title: 'Tatra XL',
+        xl_badge: 'In development',
+        xl_desc_status: 'Product in development.',
+        xl_desc_sub: 'Dimensions, base specifications, and gallery photos coming soon.',
+        xl_status_short: 'IN DEVELOPMENT',
+        xl_gallery_note: 'Photography for Tatra XL is currently being prepared.',
+        coming_soon: 'soon',
         details_heading: 'Product details:',
         s_spec_1: '- Assembled dimensions: 525 × 175 mm',
         s_spec_2: '- 3 precision-fitted modules 175 × 175 mm',
@@ -521,6 +590,7 @@
         form_conn_error: 'Connection error. Please try again or call: 609 779 360.',
         gallery_s_title: 'Gallery — Tatra S',
         gallery_l_title: 'Gallery — Tatra L',
+        gallery_xl_title: 'Gallery — Tatra XL (in development)',
         gallery_all_title: 'Gallery — Project Paperology'
       },
       sk: {
@@ -529,6 +599,13 @@
         gallery_cta: 'Galéria',
         model_s_title: 'Tatry S',
         model_l_title: 'Tatry L',
+        model_xl_title: 'Tatry XL',
+        xl_badge: 'Vo vývoji',
+        xl_desc_status: 'Produkt je vo vývoji.',
+        xl_desc_sub: 'Rozmery, podstava a galéria budú doplnené čoskoro.',
+        xl_status_short: 'VO VÝVOJI',
+        xl_gallery_note: 'Fotografie pre Tatry XL sa práve pripravujú.',
+        coming_soon: 'čoskoro',
         details_heading: 'Detaily produktu:',
         s_spec_1: '- Rozmery po zložení: 525 × 175 mm',
         s_spec_2: '- 3 presne lícujúce moduly 175 × 175 mm',
@@ -566,6 +643,7 @@
         form_conn_error: 'Chyba pripojenia. Skúste to znova alebo zavolajte: 609 779 360.',
         gallery_s_title: 'Galéria — Tatry S',
         gallery_l_title: 'Galéria — Tatry L',
+        gallery_xl_title: 'Galéria — Tatry XL (vo vývoji)',
         gallery_all_title: 'Galéria — Project Paperology'
       },
       cs: {
@@ -574,6 +652,13 @@
         gallery_cta: 'Galerie',
         model_s_title: 'Tatry S',
         model_l_title: 'Tatry L',
+        model_xl_title: 'Tatry XL',
+        xl_badge: 'Ve vývoji',
+        xl_desc_status: 'Produkt je ve vývoji.',
+        xl_desc_sub: 'Rozměry, podstavec i galerie budou doplněny brzy.',
+        xl_status_short: 'VE VÝVOJI',
+        xl_gallery_note: 'Fotografie pro Tatry XL se právě připravují.',
+        coming_soon: 'brzy',
         details_heading: 'Detaily produktu:',
         s_spec_1: '- Rozměry po složení: 525 × 175 mm',
         s_spec_2: '- 3 přesně lícující moduly 175 × 175 mm',
@@ -611,6 +696,7 @@
         form_conn_error: 'Chyba připojení. Zkuste to znovu nebo zavolejte: 609 779 360.',
         gallery_s_title: 'Galerie — Tatry S',
         gallery_l_title: 'Galerie — Tatry L',
+        gallery_xl_title: 'Galerie — Tatry XL (ve vývoji)',
         gallery_all_title: 'Galerie — Project Paperology'
       },
       de: {
@@ -619,6 +705,13 @@
         gallery_cta: 'Galerie',
         model_s_title: 'Tatra S',
         model_l_title: 'Tatra L',
+        model_xl_title: 'Tatra XL',
+        xl_badge: 'In Entwicklung',
+        xl_desc_status: 'Produkt in Entwicklung.',
+        xl_desc_sub: 'Maße, Sockel und Galerie folgen in Kürze.',
+        xl_status_short: 'IN ENTWICKLUNG',
+        xl_gallery_note: 'Fotos für Tatra XL werden derzeit vorbereitet.',
+        coming_soon: 'bald',
         details_heading: 'Produktdetails:',
         s_spec_1: '- Maße aufgebaut: 525 × 175 mm',
         s_spec_2: '- 3 präzise passende Module 175 × 175 mm',
@@ -656,6 +749,7 @@
         form_conn_error: 'Verbindungsfehler. Bitte versuche es erneut oder ruf an: 609 779 360.',
         gallery_s_title: 'Galerie — Tatra S',
         gallery_l_title: 'Galerie — Tatra L',
+        gallery_xl_title: 'Galerie — Tatra XL (in Entwicklung)',
         gallery_all_title: 'Galerie — Project Paperology'
       }
     };
@@ -680,6 +774,10 @@
           'L_11.jpeg'
         ]
       },
+      XL: {
+        titleKey: 'gallery_xl_title',
+        images: [DRAFT_ITEM]
+      },
       all: {
         titleKey: 'gallery_all_title',
         images: [
@@ -688,7 +786,7 @@
           'L_6.jpg', 'S_6.jpg', 'L_7.jpg', 'S_7.jpg', 'L_8.jpg',
           'S_8.jpg', 'L_9.jpg', 'S_9.jpg', 'L_10.jpg', 'S_10.jpg',
           'S_11.jpg', 'S_12.jpg', 'S_13.jpg', 'S_14.jpg', 'S_15.jpeg',
-          'L_11.jpeg'
+          'L_11.jpeg', DRAFT_ITEM
         ]
       }
     };
@@ -831,21 +929,48 @@
       const modal = document.getElementById('galleryModal');
       const titleEl = document.getElementById('galleryTitle');
       const activeImg = document.getElementById('galleryActiveImg');
+      const draftPlaceholder = document.getElementById('galleryDraftPlaceholder');
       const thumbsContainer = document.getElementById('galleryThumbnails');
 
+      const activeItem = images[currentGalleryIndex];
       titleEl.textContent = dict[galleryData.titleKey] || 'Galeria';
-      activeImg.src = images[currentGalleryIndex];
+
+      if (activeItem && typeof activeItem === 'object' && activeItem.type === 'draft') {
+        activeImg.classList.add('hidden');
+        activeImg.src = '';
+        draftPlaceholder.classList.remove('hidden');
+        draftPlaceholder.classList.add('flex');
+      } else {
+        draftPlaceholder.classList.add('hidden');
+        draftPlaceholder.classList.remove('flex');
+        activeImg.src = activeItem;
+        activeImg.classList.remove('hidden');
+      }
+
       thumbsContainer.innerHTML = '';
 
       images.forEach((imgUrl, idx) => {
-        const thumb = document.createElement('img');
-        thumb.src = imgUrl;
-        thumb.className = `w-16 h-12 sm:w-20 sm:h-14 object-cover rounded-xl cursor-pointer border-2 transition-all flex-shrink-0 ${idx === currentGalleryIndex ? 'border-white scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
-        thumb.onclick = (e) => {
-          e.stopPropagation();
-          openGallery(currentGalleryKey, idx);
-        };
-        thumbsContainer.appendChild(thumb);
+        const isActive = idx === currentGalleryIndex;
+        if (typeof imgUrl === 'object' && imgUrl.type === 'draft') {
+          const draftThumb = document.createElement('button');
+          draftThumb.type = 'button';
+          draftThumb.className = `w-16 h-12 sm:w-20 sm:h-14 rounded-xl cursor-pointer border-2 transition-all flex-shrink-0 bg-[#e9e9e5] text-neutral-800 flex items-center justify-center text-[10px] tracking-wider uppercase font-medium ${isActive ? 'border-white scale-105' : 'border-transparent opacity-70 hover:opacity-100'}`;
+          draftThumb.textContent = 'XL';
+          draftThumb.onclick = (e) => {
+            e.stopPropagation();
+            openGallery(currentGalleryKey, idx);
+          };
+          thumbsContainer.appendChild(draftThumb);
+        } else {
+          const thumb = document.createElement('img');
+          thumb.src = imgUrl;
+          thumb.className = `w-16 h-12 sm:w-20 sm:h-14 object-cover rounded-xl cursor-pointer border-2 transition-all flex-shrink-0 ${isActive ? 'border-white scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
+          thumb.onclick = (e) => {
+            e.stopPropagation();
+            openGallery(currentGalleryKey, idx);
+          };
+          thumbsContainer.appendChild(thumb);
+        }
       });
 
       modal.classList.remove('hidden');
