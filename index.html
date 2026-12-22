@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,22 +21,31 @@
 
     /* Ornament SVG Masks */
     .ornament-left {
-      width: 42px;
-      height: 14px;
+      width: 34px;
+      height: 12px;
       background-color: #111;
       display: inline-block;
+      flex-shrink: 0;
       mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
       -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
     }
 
     .ornament-right {
-      width: 42px;
-      height: 14px;
+      width: 34px;
+      height: 12px;
       background-color: #111;
       display: inline-block;
+      flex-shrink: 0;
       transform: scaleX(-1);
       mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
       -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30'><path d='M0 15 L22 0 L18 10 C30 10 38 4 48 15 C38 26 30 20 18 20 L22 30 Z M48 15 A 8 8 0 1 0 64 15 A 8 8 0 1 0 48 15 M56 15 A 4 4 0 1 1 56 15.01 M64 15 C74 12 85 13 100 15 C85 17 74 18 64 15 Z'/></svg>") no-repeat center / contain;
+    }
+
+    @media (min-width: 768px) {
+      .ornament-left, .ornament-right {
+        width: 42px;
+        height: 14px;
+      }
     }
 
     .hero-bg-slide {
@@ -104,30 +113,109 @@
     }
   </style>
 </head>
-<body class="bg-[#f4f4f2] text-neutral-900 min-h-screen flex flex-col justify-between selection:bg-neutral-300">
+<body class="bg-[#f4f4f2] text-neutral-900 min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-neutral-300">
 
   <!-- MAIN WRAPPER CONTAINER -->
-  <div class="max-w-[1300px] w-full mx-auto px-4 md:px-8 py-6 flex-grow flex flex-col">
+  <div class="max-w-[1300px] w-full mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6 flex-grow flex flex-col">
 
     <!-- TOP HEADER & NAVIGATION -->
-    <header class="flex flex-col md:flex-row items-center justify-between gap-4 py-4 mb-4">
-      <!-- Left Pill Buttons -->
-      <nav class="flex items-center gap-3">
-        <a href="#makiety" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200">MAKIETY</a>
-        <a href="#kontakt" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200">KONTAKT</a>
-      </nav>
+    <header class="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 py-3 sm:py-4 mb-3 sm:mb-4">
+      <!-- Top Row on Mobile: Title + Language Switcher + Mobile Menu Button -->
+      <div class="w-full md:w-auto flex items-center justify-between md:justify-start gap-3 md:order-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span class="ornament-left"></span>
+          <h1 class="text-xl sm:text-3xl md:text-4xl tracking-widest font-normal uppercase truncate">PROJEKT TATRY</h1>
+          <span class="ornament-right"></span>
+        </div>
 
-      <!-- Right Header Title with Ornaments -->
-      <div class="flex items-center gap-3">
-        <span class="ornament-left"></span>
-        <h1 class="text-3xl md:text-4xl tracking-widest font-normal uppercase">PROJEKT TATRY</h1>
-        <span class="ornament-right"></span>
+        <div class="flex items-center gap-2 md:hidden shrink-0">
+          <!-- Przełącznik języka (mobile) -->
+          <div class="relative lang-switcher">
+            <button type="button" onclick="toggleLangMenu(event)" aria-expanded="false" aria-haspopup="true"
+                    class="lang-btn flex items-center gap-1.5 bg-[#f9f9f7] hover:bg-neutral-800 hover:text-white border border-neutral-800 text-neutral-900 px-3 py-1.5 rounded-full text-xs tracking-wider uppercase transition cursor-pointer min-h-[36px]">
+              <span class="lang-current-code font-semibold">PL</span>
+              <svg class="lang-chevron w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="lang-menu hidden absolute right-0 mt-2 w-36 bg-[#f9f9f7] rounded-2xl shadow-xl border border-neutral-800/30 py-1.5 z-50 overflow-hidden">
+              <button type="button" onclick="setLanguage('pl')" class="lang-option w-full flex items-center gap-2.5 px-3.5 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="pl">
+                <span class="font-semibold w-5">PL</span> Polski
+              </button>
+              <button type="button" onclick="setLanguage('en')" class="lang-option w-full flex items-center gap-2.5 px-3.5 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="en">
+                <span class="font-semibold w-5">EN</span> English
+              </button>
+              <button type="button" onclick="setLanguage('sk')" class="lang-option w-full flex items-center gap-2.5 px-3.5 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="sk">
+                <span class="font-semibold w-5">SK</span> Slovenčina
+              </button>
+              <button type="button" onclick="setLanguage('cs')" class="lang-option w-full flex items-center gap-2.5 px-3.5 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="cs">
+                <span class="font-semibold w-5">CS</span> Čeština
+              </button>
+              <button type="button" onclick="setLanguage('de')" class="lang-option w-full flex items-center gap-2.5 px-3.5 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="de">
+                <span class="font-semibold w-5">DE</span> Deutsch
+              </button>
+            </div>
+          </div>
+
+          <!-- Przycisk menu mobilnego -->
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-neutral-800 bg-[#f9f9f7] text-neutral-900 hover:bg-neutral-800 hover:text-white transition cursor-pointer">
+            <svg id="mobileMenuIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+            <svg id="mobileMenuIconClose" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <!-- Desktop Navigation + Language Switcher -->
+      <div class="hidden md:flex items-center gap-4 md:order-1">
+        <nav class="flex items-center gap-3">
+          <a href="#makiety" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200" data-i18n="nav_models">MAKIETY</a>
+          <a href="#kontakt" class="px-6 py-1 rounded-full border border-neutral-800 text-sm tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200" data-i18n="nav_contact">KONTAKT</a>
+        </nav>
+
+        <!-- Przełącznik języka (desktop) -->
+        <div class="relative lang-switcher">
+          <button type="button" onclick="toggleLangMenu(event)" aria-expanded="false" aria-haspopup="true"
+                  class="lang-btn flex items-center gap-2 bg-[#f9f9f7] hover:bg-neutral-800 hover:text-white border border-neutral-800 text-neutral-900 px-4 py-1 rounded-full text-sm tracking-wider uppercase transition cursor-pointer">
+            <span class="lang-current-code font-semibold">PL</span>
+            <svg class="lang-chevron w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="lang-menu hidden absolute left-0 mt-2 w-40 bg-[#f9f9f7] rounded-2xl shadow-xl border border-neutral-800/30 py-1.5 z-50 overflow-hidden">
+            <button type="button" onclick="setLanguage('pl')" class="lang-option w-full flex items-center gap-2.5 px-4 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="pl">
+              <span class="font-semibold w-5">PL</span> Polski
+            </button>
+            <button type="button" onclick="setLanguage('en')" class="lang-option w-full flex items-center gap-2.5 px-4 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="en">
+              <span class="font-semibold w-5">EN</span> English
+            </button>
+            <button type="button" onclick="setLanguage('sk')" class="lang-option w-full flex items-center gap-2.5 px-4 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="sk">
+              <span class="font-semibold w-5">SK</span> Slovenčina
+            </button>
+            <button type="button" onclick="setLanguage('cs')" class="lang-option w-full flex items-center gap-2.5 px-4 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="cs">
+              <span class="font-semibold w-5">CS</span> Čeština
+            </button>
+            <button type="button" onclick="setLanguage('de')" class="lang-option w-full flex items-center gap-2.5 px-4 py-2 text-xs tracking-wider uppercase text-neutral-800 hover:bg-neutral-800 hover:text-white transition text-left" data-lang="de">
+              <span class="font-semibold w-5">DE</span> Deutsch
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Collapsible Menu -->
+      <nav id="mobileMenu" class="md:hidden hidden w-full flex flex-col gap-2 pt-2 border-t border-neutral-800/15">
+        <a href="#makiety" onclick="toggleMobileMenu(true)" class="w-full text-center px-5 py-2.5 rounded-full border border-neutral-800 text-xs tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200" data-i18n="nav_models">MAKIETY</a>
+        <a href="#kontakt" onclick="toggleMobileMenu(true)" class="w-full text-center px-5 py-2.5 rounded-full border border-neutral-800 text-xs tracking-wider uppercase hover:bg-neutral-800 hover:text-white transition-all duration-200" data-i18n="nav_contact">KONTAKT</a>
+      </nav>
     </header>
 
     <!-- MAIN HERO BANNER SECTION -->
-    <section class="mb-12">
-      <div id="heroBanner" onclick="openGallery('all', 0)" class="hero-container relative w-full h-[380px] sm:h-[460px] md:h-[520px] rounded-3xl overflow-hidden cursor-pointer group shadow-sm bg-neutral-300">
+    <section class="mb-10 sm:mb-12">
+      <div id="heroBanner" onclick="openGallery('all', 0)" class="hero-container relative w-full h-[260px] sm:h-[400px] md:h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer group shadow-sm bg-neutral-300">
         <!-- Background Slides -->
         <div class="hero-img-content absolute inset-0 transition-all duration-700 ease-out">
           <div class="hero-bg-slide active" style="background-image: url('L_1.jpg');"></div>
@@ -142,78 +230,78 @@
 
         <!-- Center "Galeria" overlay text -->
         <div class="hero-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none">
-          <span class="text-2xl md:text-3xl tracking-widest font-normal text-neutral-900 bg-white/70 backdrop-blur-md px-8 py-3 rounded-full shadow-md">Galeria</span>
+          <span class="text-xl sm:text-2xl md:text-3xl tracking-widest font-normal text-neutral-900 bg-white/70 backdrop-blur-md px-6 sm:px-8 py-2.5 sm:py-3 rounded-full shadow-md" data-i18n="gallery_cta">Galeria</span>
         </div>
       </div>
     </section>
 
     <!-- SECTION 1: MAKIETY (2 PRODUCTS: S & L) -->
-    <section id="makiety" class="mb-16 scroll-mt-6">
+    <section id="makiety" class="mb-14 sm:mb-16 scroll-mt-20">
       <!-- Section Divider Title -->
-      <div class="flex items-center justify-center gap-4 mb-8">
+      <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <span class="ornament-left"></span>
-        <h2 class="text-2xl md:text-3xl tracking-widest font-normal uppercase">MAKIETY</h2>
+        <h2 class="text-xl sm:text-2xl md:text-3xl tracking-widest font-normal uppercase" data-i18n="nav_models">MAKIETY</h2>
         <span class="ornament-right"></span>
       </div>
 
       <!-- Products Grid (2 Symmetrical Columns) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto">
         
         <!-- PRODUCT 1: Tatry S -->
-        <div class="flex flex-col items-center text-center justify-between">
+        <div class="flex flex-col items-center text-center justify-between bg-[#f9f9f7]/70 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-3xl border border-neutral-800/10 md:border-0">
           <div class="w-full flex flex-col items-center">
-            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3">Tatry S</h3>
-            <div onclick="openGallery('S', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
-              <img src="S_1.jpg" alt="Tatry S" class="w-full h-full object-cover transition-all duration-500">
+            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3" data-i18n="model_s_title">Tatry S</h3>
+            <div onclick="openGallery('S', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
+              <img src="S_1.jpg" alt="Tatry S" data-i18n-alt="model_s_title" class="w-full h-full object-cover transition-all duration-500">
               <div class="product-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none bg-white/15">
-                <span class="text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow">Galeria</span>
+                <span class="text-base sm:text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow" data-i18n="gallery_cta">Galeria</span>
               </div>
             </div>
             <div class="product-details text-neutral-600 leading-relaxed mb-4 max-w-sm text-left">
-              <p class="font-medium mb-1.5 text-center">Szczegóły produktu:</p>
+              <p class="font-medium mb-1.5 text-center" data-i18n="details_heading">Szczegóły produktu:</p>
               <ul class="space-y-1">
-                <li>- Wymiary makiety po złożeniu: 525 &times; 175 mm</li>
-                <li>- Konstrukcja: 3 precyzyjnie dopasowane moduły</li>
-                <li>- Wymiar pojedynczego modułu: 175 &times; 175 mm</li>
-                <li>- Technologia wykonania: druk 3D, materiał PLA</li>
-                <li>- Obszar odwzorowania: 20 &times; 60 km</li>
-                <li>- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu</li>
+                <li data-i18n="s_spec_1">- Wymiary makiety po złożeniu: 525 × 175 mm</li>
+                <li data-i18n="s_spec_2">- Konstrukcja: 3 precyzyjnie dopasowane moduły</li>
+                <li data-i18n="s_spec_3">- Wymiar pojedynczego modułu: 175 × 175 mm</li>
+                <li data-i18n="s_spec_4">- Technologia wykonania: druk 3D, materiał PLA</li>
+                <li data-i18n="s_spec_5">- Obszar odwzorowania: 20 × 60 km</li>
+                <li data-i18n="s_spec_6">- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu</li>
               </ul>
             </div>
           </div>
           <div class="flex flex-col items-center pt-2">
-            <p class="product-shipping font-semibold tracking-wider uppercase mb-1">WYSYŁKA W CENIE</p>
-            <p class="product-price font-medium">CENA: <span class="product-price-amount">220 PLN</span> <span class="product-price-tax text-neutral-500 font-normal">brutto</span></p>
+            <p class="product-shipping font-semibold tracking-wider uppercase mb-1" data-i18n="shipping_included">WYSYŁKA W CENIE</p>
+            <p class="product-price font-medium"><span data-i18n="price_label">CENA:</span> <span class="product-price-amount">220 PLN</span> <span class="product-price-tax text-neutral-500 font-normal" data-i18n="gross_label">brutto</span></p>
           </div>
         </div>
 
         <!-- PRODUCT 2: Tatry L -->
-        <div class="flex flex-col items-center text-center justify-between">
+        <div class="flex flex-col items-center text-center justify-between bg-[#f9f9f7]/70 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-3xl border border-neutral-800/10 md:border-0">
           <div class="w-full flex flex-col items-center">
-            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3">Tatry L</h3>
-            <div onclick="openGallery('L', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
-              <img src="L_1.jpg" alt="Tatry L" class="w-full h-full object-cover transition-all duration-500">
+            <h3 class="text-lg md:text-xl font-medium tracking-wide mb-3" data-i18n="model_l_title">Tatry L</h3>
+            <div onclick="openGallery('L', 0)" class="product-card-img-wrap relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-shadow mb-4 bg-neutral-200">
+              <img src="L_1.jpg" alt="Tatry L" data-i18n-alt="model_l_title" class="w-full h-full object-cover transition-all duration-500">
               <div class="product-overlay-text absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none bg-white/15">
-                <span class="text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow">Galeria</span>
+                <span class="text-base sm:text-lg tracking-widest font-normal text-neutral-900 bg-white/75 backdrop-blur-sm px-5 py-1.5 rounded-full shadow" data-i18n="gallery_cta">Galeria</span>
               </div>
             </div>
             <div class="product-details text-neutral-600 leading-relaxed mb-4 max-w-sm text-left">
-              <p class="font-medium mb-1.5 text-center">Szczegóły produktu:</p>
+              <p class="font-medium mb-1.5 text-center" data-i18n="details_heading">Szczegóły produktu:</p>
               <ul class="space-y-1">
-                <li>- Wymiary makiety po złożeniu: 1050 &times; 350 mm</li>
-                <li>- Konstrukcja: 12 precyzyjnie dopasowanych modułów</li>
-                <li>- Wymiar pojedynczego modułu: 175 &times; 175 mm</li>
-                <li>- Podstawa: sztywna płyta o wymiarach 1210 &times; 510 &times; 18 mm</li>
-                <li>- Wykończenie podstawy: elegancki kolor czarny aksamit</li>
-                <li>- Technologia wykonania: druk 3D, materiał PLA</li>
-                <li>- Obszar odwzorowania: 20 &times; 60 km</li>
-                <li>- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu</li>
+                <li data-i18n="l_spec_1">- Wymiary makiety po złożeniu: 1050 × 350 mm</li>
+                <li data-i18n="l_spec_2">- Konstrukcja: 12 precyzyjnie dopasowanych modułów</li>
+                <li data-i18n="l_spec_3">- Wymiar pojedynczego modułu: 175 × 175 mm</li>
+                <li data-i18n="l_spec_4">- Podstawa: sztywna płyta o wymiarach 1210 × 510 × 18 mm</li>
+                <li data-i18n="l_spec_5">- Wykończenie podstawy: elegancki kolor czarny aksamit</li>
+                <li data-i18n="l_spec_6">- Technologia wykonania: druk 3D, materiał PLA</li>
+                <li data-i18n="l_spec_7">- Obszar odwzorowania: 20 × 60 km</li>
+                <li data-i18n="l_spec_8">- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu</li>
               </ul>
             </div>
           </div>
           <div class="flex flex-col items-center pt-2">
-            <p class="product-shipping font-semibold tracking-wider uppercase mb-1">WYSYŁKA W CENIE</p>
-            <p class="product-price font-medium">CENA: <span class="product-price-amount">850 PLN</span> <span class="product-price-tax text-neutral-500 font-normal">brutto</span></p>
+            <p class="product-shipping font-semibold tracking-wider uppercase mb-1" data-i18n="shipping_included">WYSYŁKA W CENIE</p>
+            <p class="product-price font-medium"><span data-i18n="price_label">CENA:</span> <span class="product-price-amount">850 PLN</span> <span class="product-price-tax text-neutral-500 font-normal" data-i18n="gross_label">brutto</span></p>
           </div>
         </div>
 
@@ -221,79 +309,83 @@
     </section>
 
     <!-- SECTION 2: KONTAKT -->
-    <section id="kontakt" class="mb-12 pt-6 scroll-mt-6">
-      <div class="flex items-center justify-center gap-4 mb-8">
+    <section id="kontakt" class="mb-10 sm:mb-12 pt-4 sm:pt-6 scroll-mt-20">
+      <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <span class="ornament-left"></span>
-        <h2 class="text-2xl md:text-3xl tracking-widest font-normal uppercase">KONTAKT</h2>
+        <h2 class="text-xl sm:text-2xl md:text-3xl tracking-widest font-normal uppercase" data-i18n="nav_contact">KONTAKT</h2>
         <span class="ornament-right"></span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto items-start">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-4xl mx-auto items-start">
         <!-- Left Column: Dane kontaktowe -->
-        <div class="flex flex-col items-center md:items-start text-center md:text-left text-xs md:text-sm leading-relaxed text-neutral-800 space-y-2 pt-2">
-          <p class="font-medium text-base mb-1">Dane kontaktowe:</p>
+        <div class="flex flex-col items-center md:items-start text-center md:text-left text-xs sm:text-sm leading-relaxed text-neutral-800 space-y-2 pt-2">
+          <p class="font-medium text-base mb-1" data-i18n="contact_heading">Dane kontaktowe:</p>
           <p>Piotrk Kacprzyk Grafika 3D</p>
           <p>ul. Romualda Mielczarskiego 15/17 lok. 10</p>
           <p>95-100 Zgierz</p>
           <p>NIP: 7322075786</p>
-          <p class="pt-2">tel: <a href="tel:+48609779360" class="hover:underline">609 779 360</a></p>
-          <p>mail: <a href="mailto:biperson@gmail.com" class="hover:underline">biperson@gmail.com</a></p>
+          <p class="pt-2"><span data-i18n="phone_prefix">tel:</span> <a href="tel:+48609779360" class="hover:underline">609 779 360</a></p>
+          <p class="break-all"><span data-i18n="email_prefix">mail:</span> <a href="mailto:biperson@gmail.com" class="hover:underline">biperson@gmail.com</a></p>
         </div>
 
         <!-- Right Column: Formularz kontaktowy -->
-        <div class="w-full rounded-3xl border border-neutral-800/20 bg-[#f9f9f7] p-6 md:p-8 shadow-sm">
-          <h3 class="text-lg md:text-xl font-medium tracking-wide mb-5 text-center md:text-left">Wyślij szybką wiadomość</h3>
+        <div class="w-full rounded-2xl sm:rounded-3xl border border-neutral-800/20 bg-[#f9f9f7] p-5 sm:p-6 md:p-8 shadow-sm">
+          <h3 class="text-lg md:text-xl font-medium tracking-wide mb-5 text-center md:text-left" data-i18n="form_heading">Wyślij szybką wiadomość</h3>
           <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleContactSubmit(event)" class="space-y-4 text-left">
             <!-- Ustawienia Web3Forms -->
             <input type="hidden" name="access_key" value="77bea8f4-cb8c-4f5f-905c-b47f5ce1db2b">
-            <input type="hidden" name="subject" value="Nowe zapytanie ze strony PROJEKT TATRY">
+            <input type="hidden" id="formSubject" name="subject" value="Nowe zapytanie ze strony PROJEKT TATRY">
             <input type="hidden" name="from_name" value="Strona PROJEKT TATRY">
             <!-- Ukryte pole antyspamowe (musi zostać puste) -->
             <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
             <div>
-              <label for="senderName" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">IMIĘ I NAZWISKO</label>
+              <label for="senderName" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5" data-i18n="form_name_label">IMIĘ I NAZWISKO</label>
               <input
                 id="senderName"
                 name="name"
                 type="text"
                 required
                 placeholder="np. Jan Kowalski"
-                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors"
+                data-i18n-placeholder="form_name_ph"
+                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors min-h-[44px]"
               >
             </div>
 
             <div>
-              <label for="senderEmail" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">E-MAIL</label>
+              <label for="senderEmail" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5" data-i18n="form_email_label">E-MAIL</label>
               <input
                 id="senderEmail"
                 name="email"
                 type="email"
                 required
                 placeholder="Twój adres e-mail"
-                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors"
+                data-i18n-placeholder="form_email_ph"
+                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors min-h-[44px]"
               >
             </div>
 
             <div>
-              <label for="senderPhone" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">NUMER TELEFONU (OPCJONALNIE)</label>
+              <label for="senderPhone" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5" data-i18n="form_phone_label">NUMER TELEFONU (OPCJONALNIE)</label>
               <input
                 id="senderPhone"
                 name="phone"
                 type="tel"
                 placeholder="np. 600 000 000"
-                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors"
+                data-i18n-placeholder="form_phone_ph"
+                class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors min-h-[44px]"
               >
             </div>
 
             <div>
-              <label for="senderMessage" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5">WIADOMOŚĆ</label>
+              <label for="senderMessage" class="block text-xs tracking-wider uppercase text-neutral-700 mb-1.5" data-i18n="form_msg_label">WIADOMOŚĆ</label>
               <textarea
                 id="senderMessage"
                 name="message"
                 rows="4"
                 required
                 placeholder="Dzień dobry, chciałbym zapytać o makietę..."
+                data-i18n-placeholder="form_msg_ph"
                 class="w-full rounded-2xl border border-neutral-800/30 bg-[#f4f4f2] px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-800 focus:outline-none transition-colors resize-y"
               ></textarea>
             </div>
@@ -302,7 +394,8 @@
               <button
                 id="contactSubmit"
                 type="submit"
-                class="w-full py-2.5 px-6 rounded-full border border-neutral-800 text-sm tracking-wider uppercase text-neutral-900 hover:bg-neutral-800 hover:text-white transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                class="w-full py-3 px-6 rounded-full border border-neutral-800 text-xs sm:text-sm tracking-wider uppercase text-neutral-900 hover:bg-neutral-800 hover:text-white transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[46px]"
+                data-i18n="form_submit"
               >
                 Wyślij wiadomość mailową
               </button>
@@ -318,31 +411,268 @@
   </div>
 
   <!-- FULLSCREEN GALLERY MODAL -->
-  <div id="galleryModal" class="fixed inset-0 bg-black/90 z-50 hidden flex-col justify-between p-4 md:p-8 backdrop-blur-sm" onclick="closeGalleryOnBackdrop(event)">
+  <div id="galleryModal" class="fixed inset-0 bg-black/90 z-50 hidden flex-col justify-between p-3 sm:p-4 md:p-8 backdrop-blur-sm" onclick="closeGalleryOnBackdrop(event)">
     <!-- Top Bar with Close Button -->
-    <div class="flex justify-between items-center text-white w-full max-w-6xl mx-auto">
-      <span id="galleryTitle" class="text-lg tracking-widest uppercase">Galeria Zdjęć</span>
-      <button onclick="closeGallery()" class="text-white hover:text-neutral-300 text-3xl font-light px-3 py-1 cursor-pointer">&times;</button>
+    <div class="flex justify-between items-center text-white w-full max-w-6xl mx-auto gap-3">
+      <span id="galleryTitle" class="text-sm sm:text-lg tracking-widest uppercase truncate">Galeria Zdjęć</span>
+      <button type="button" onclick="closeGallery()" aria-label="Zamknij galerię" class="text-white hover:text-neutral-300 text-3xl font-light w-10 h-10 flex items-center justify-center cursor-pointer shrink-0">&times;</button>
     </div>
 
     <!-- Main Active Image -->
-    <div class="flex-grow flex items-center justify-center my-4 overflow-hidden">
-      <img id="galleryActiveImg" src="" alt="Galeria" class="max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300">
+    <div class="flex-grow flex items-center justify-center my-3 sm:my-4 overflow-hidden">
+      <img id="galleryActiveImg" src="" alt="Galeria" class="max-h-[65vh] sm:max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300">
     </div>
 
     <!-- Bottom Thumbnail Navigation Carousel -->
     <div class="w-full max-w-6xl mx-auto overflow-x-auto py-2">
-      <div id="galleryThumbnails" class="flex justify-start md:justify-center items-center gap-3 min-w-max mx-auto px-4">
+      <div id="galleryThumbnails" class="flex justify-start md:justify-center items-center gap-2.5 sm:gap-3 min-w-max mx-auto px-2 sm:px-4">
         <!-- Thumbnails generated dynamically by JS -->
       </div>
     </div>
   </div>
 
   <script>
-    // Dedykowane biblioteki zdjęć dla poszczególnych makiet
+    // Tłumaczenia: PL, EN, SK, CS, DE (domyślnie zawsze PL, bez localStorage)
+    const TRANSLATIONS = {
+      pl: {
+        nav_models: 'MAKIETY',
+        nav_contact: 'KONTAKT',
+        gallery_cta: 'Galeria',
+        model_s_title: 'Tatry S',
+        model_l_title: 'Tatry L',
+        details_heading: 'Szczegóły produktu:',
+        s_spec_1: '- Wymiary makiety po złożeniu: 525 × 175 mm',
+        s_spec_2: '- Konstrukcja: 3 precyzyjnie dopasowane moduły',
+        s_spec_3: '- Wymiar pojedynczego modułu: 175 × 175 mm',
+        s_spec_4: '- Technologia wykonania: druk 3D, materiał PLA',
+        s_spec_5: '- Obszar odwzorowania: 20 × 60 km',
+        s_spec_6: '- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu',
+        l_spec_1: '- Wymiary makiety po złożeniu: 1050 × 350 mm',
+        l_spec_2: '- Konstrukcja: 12 precyzyjnie dopasowanych modułów',
+        l_spec_3: '- Wymiar pojedynczego modułu: 175 × 175 mm',
+        l_spec_4: '- Podstawa: sztywna płyta o wymiarach 1210 × 510 × 18 mm',
+        l_spec_5: '- Wykończenie podstawy: elegancki kolor czarny aksamit',
+        l_spec_6: '- Technologia wykonania: druk 3D, materiał PLA',
+        l_spec_7: '- Obszar odwzorowania: 20 × 60 km',
+        l_spec_8: '- Zakres: cały geograficzny obszar Tatr z lekkim zapasem terenu',
+        shipping_included: 'WYSYŁKA W CENIE',
+        price_label: 'CENA:',
+        gross_label: 'brutto',
+        contact_heading: 'Dane kontaktowe:',
+        phone_prefix: 'tel:',
+        email_prefix: 'mail:',
+        form_heading: 'Wyślij szybką wiadomość',
+        form_subject: 'Nowe zapytanie ze strony PROJEKT TATRY',
+        form_name_label: 'IMIĘ I NAZWISKO',
+        form_name_ph: 'np. Jan Kowalski',
+        form_email_label: 'E-MAIL',
+        form_email_ph: 'Twój adres e-mail',
+        form_phone_label: 'NUMER TELEFONU (OPCJONALNIE)',
+        form_phone_ph: 'np. 600 000 000',
+        form_msg_label: 'WIADOMOŚĆ',
+        form_msg_ph: 'Dzień dobry, chciałbym zapytać o makietę...',
+        form_submit: 'Wyślij wiadomość mailową',
+        form_sending: 'Wysyłanie...',
+        form_success: 'Dziękujemy! Wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe.',
+        form_error: 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 609 779 360.',
+        form_conn_error: 'Błąd połączenia. Spróbuj ponownie lub zadzwoń: 609 779 360.',
+        gallery_s_title: 'Galeria — Tatry S',
+        gallery_l_title: 'Galeria — Tatry L',
+        gallery_all_title: 'Galeria — Projekt Tatry'
+      },
+      en: {
+        nav_models: 'MODELS',
+        nav_contact: 'CONTACT',
+        gallery_cta: 'Gallery',
+        model_s_title: 'Tatra S',
+        model_l_title: 'Tatra L',
+        details_heading: 'Product details:',
+        s_spec_1: '- Assembled dimensions: 525 × 175 mm',
+        s_spec_2: '- Construction: 3 precision-fitted modules',
+        s_spec_3: '- Single module size: 175 × 175 mm',
+        s_spec_4: '- Manufacturing: 3D printing, PLA material',
+        s_spec_5: '- Mapped area: 20 × 60 km',
+        s_spec_6: '- Coverage: full geographic Tatra range with slight terrain margin',
+        l_spec_1: '- Assembled dimensions: 1050 × 350 mm',
+        l_spec_2: '- Construction: 12 precision-fitted modules',
+        l_spec_3: '- Single module size: 175 × 175 mm',
+        l_spec_4: '- Base: rigid board 1210 × 510 × 18 mm',
+        l_spec_5: '- Base finish: elegant black velvet',
+        l_spec_6: '- Manufacturing: 3D printing, PLA material',
+        l_spec_7: '- Mapped area: 20 × 60 km',
+        l_spec_8: '- Coverage: full geographic Tatra range with slight terrain margin',
+        shipping_included: 'SHIPPING INCLUDED',
+        price_label: 'PRICE:',
+        gross_label: 'gross',
+        contact_heading: 'Contact details:',
+        phone_prefix: 'tel:',
+        email_prefix: 'email:',
+        form_heading: 'Send a quick message',
+        form_subject: 'New inquiry from PROJEKT TATRY',
+        form_name_label: 'FULL NAME',
+        form_name_ph: 'e.g. John Smith',
+        form_email_label: 'E-MAIL',
+        form_email_ph: 'Your e-mail address',
+        form_phone_label: 'PHONE NUMBER (OPTIONAL)',
+        form_phone_ph: 'e.g. +48 600 000 000',
+        form_msg_label: 'MESSAGE',
+        form_msg_ph: 'Hello, I would like to ask about the relief model...',
+        form_submit: 'Send email message',
+        form_sending: 'Sending...',
+        form_success: 'Thank you! Your message has been sent. We will reply as soon as possible.',
+        form_error: 'Failed to send message. Please try again or call: 609 779 360.',
+        form_conn_error: 'Connection error. Please try again or call: 609 779 360.',
+        gallery_s_title: 'Gallery — Tatra S',
+        gallery_l_title: 'Gallery — Tatra L',
+        gallery_all_title: 'Gallery — Projekt Tatry'
+      },
+      sk: {
+        nav_models: 'MAKETY',
+        nav_contact: 'KONTAKT',
+        gallery_cta: 'Galéria',
+        model_s_title: 'Tatry S',
+        model_l_title: 'Tatry L',
+        details_heading: 'Detaily produktu:',
+        s_spec_1: '- Rozmery po zložení: 525 × 175 mm',
+        s_spec_2: '- Konštrukcia: 3 presne lícujúce moduly',
+        s_spec_3: '- Rozmer jedného modulu: 175 × 175 mm',
+        s_spec_4: '- Technológia: 3D tlač, materiál PLA',
+        s_spec_5: '- Zobrazená oblasť: 20 × 60 km',
+        s_spec_6: '- Rozsah: celé geografické územie Tatier s miernym presahom',
+        l_spec_1: '- Rozmery po zložení: 1050 × 350 mm',
+        l_spec_2: '- Konštrukcia: 12 presne lícujúcich modulov',
+        l_spec_3: '- Rozmer jedného modulu: 175 × 175 mm',
+        l_spec_4: '- Podstava: pevná doska 1210 × 510 × 18 mm',
+        l_spec_5: '- Povrch podstavy: elegantný čierny zamat',
+        l_spec_6: '- Technológia: 3D tlač, materiál PLA',
+        l_spec_7: '- Zobrazená oblasť: 20 × 60 km',
+        l_spec_8: '- Rozsah: celé geografické územie Tatier s miernym presahom',
+        shipping_included: 'DOPRAVA V CENE',
+        price_label: 'CENA:',
+        gross_label: 's DPH',
+        contact_heading: 'Kontaktné údaje:',
+        phone_prefix: 'tel.:',
+        email_prefix: 'e-mail:',
+        form_heading: 'Poslať rýchlu správu',
+        form_subject: 'Nový dopyt zo stránky PROJEKT TATRY',
+        form_name_label: 'MENO A PRIEZVISKO',
+        form_name_ph: 'napr. Ján Kováč',
+        form_email_label: 'E-MAIL',
+        form_email_ph: 'Vaša e-mailová adresa',
+        form_phone_label: 'TELEFÓNNE ČÍSLO (VOLITEĽNÉ)',
+        form_phone_ph: 'napr. +421 900 000 000',
+        form_msg_label: 'SPRÁVA',
+        form_msg_ph: 'Dobrý deň, chcel by som sa opýtať na maketu...',
+        form_submit: 'Odoslať e-mailovú správu',
+        form_sending: 'Odosiela sa...',
+        form_success: 'Ďakujeme! Správa bola odoslaná. Odpovieme čo najskôr.',
+        form_error: 'Správu sa nepodarilo odoslať. Skúste to znova alebo zavolajte: 609 779 360.',
+        form_conn_error: 'Chyba pripojenia. Skúste to znova alebo zavolajte: 609 779 360.',
+        gallery_s_title: 'Galéria — Tatry S',
+        gallery_l_title: 'Galéria — Tatry L',
+        gallery_all_title: 'Galéria — Projekt Tatry'
+      },
+      cs: {
+        nav_models: 'MAKETY',
+        nav_contact: 'KONTAKT',
+        gallery_cta: 'Galerie',
+        model_s_title: 'Tatry S',
+        model_l_title: 'Tatry L',
+        details_heading: 'Detaily produktu:',
+        s_spec_1: '- Rozměry po složení: 525 × 175 mm',
+        s_spec_2: '- Konstrukce: 3 přesně lícující moduly',
+        s_spec_3: '- Rozměr jednoho modulu: 175 × 175 mm',
+        s_spec_4: '- Technologie: 3D tisk, materiál PLA',
+        s_spec_5: '- Zobrazená oblast: 20 × 60 km',
+        s_spec_6: '- Rozsah: celé geografické území Tater s mírným přesahem',
+        l_spec_1: '- Rozměry po složení: 1050 × 350 mm',
+        l_spec_2: '- Konstrukce: 12 přesně lícujících modulů',
+        l_spec_3: '- Rozměr jednoho modulu: 175 × 175 mm',
+        l_spec_4: '- Podstavec: pevná deska 1210 × 510 × 18 mm',
+        s_spec_5_note: '',
+        l_spec_5: '- Povrch podstavce: elegantní černý samet',
+        l_spec_6: '- Technologie: 3D tisk, materiál PLA',
+        l_spec_7: '- Zobrazená oblast: 20 × 60 km',
+        l_spec_8: '- Rozsah: celé geografické území Tater s mírným přesahem',
+        shipping_included: 'DOPRAVA V CENĚ',
+        price_label: 'CENA:',
+        gross_label: 's DPH',
+        contact_heading: 'Kontaktní údaje:',
+        phone_prefix: 'tel.:',
+        email_prefix: 'e-mail:',
+        form_heading: 'Poslat rychlou zprávu',
+        form_subject: 'Nový dotaz ze stránky PROJEKT TATRY',
+        form_name_label: 'JMÉNO A PŘÍJMENÍ',
+        form_name_ph: 'např. Jan Novák',
+        form_email_label: 'E-MAIL',
+        form_email_ph: 'Vaše e-mailová adresa',
+        form_phone_label: 'TELEFONNÍ ČÍSLO (VOLITELNÉ)',
+        form_phone_ph: 'např. +420 600 000 000',
+        form_msg_label: 'ZPRÁVA',
+        form_msg_ph: 'Dobrý den, chtěl bych se zeptat na maketu...',
+        form_submit: 'Odeslat e-mailovou zprávu',
+        form_sending: 'Odesílání...',
+        form_success: 'Děkujeme! Zpráva byla odeslána. Odpovíme co nejdříve.',
+        form_error: 'Zprávu se nepodařilo odeslat. Zkuste to znovu nebo zavolejte: 609 779 360.',
+        form_conn_error: 'Chyba připojení. Zkuste to znovu nebo zavolejte: 609 779 360.',
+        gallery_s_title: 'Galerie — Tatry S',
+        gallery_l_title: 'Galerie — Tatry L',
+        gallery_all_title: 'Galerie — Projekt Tatry'
+      },
+      de: {
+        nav_models: 'MODELLE',
+        nav_contact: 'KONTAKT',
+        gallery_cta: 'Galerie',
+        model_s_title: 'Tatra S',
+        model_l_title: 'Tatra L',
+        details_heading: 'Produktdetails:',
+        s_spec_1: '- Maße aufgebaut: 525 × 175 mm',
+        s_spec_2: '- Aufbau: 3 präzise passende Module',
+        s_spec_3: '- Einzelmodulgröße: 175 × 175 mm',
+        s_spec_4: '- Fertigung: 3D-Druck, PLA-Material',
+        s_spec_5: '- Abgebildeter Bereich: 20 × 60 km',
+        s_spec_6: '- Umfang: gesamtes geografisches Tatra-Gebiet mit leichter Reserve',
+        l_spec_1: '- Maße aufgebaut: 1050 × 350 mm',
+        l_spec_2: '- Aufbau: 12 präzise passende Module',
+        l_spec_3: '- Einzelmodulgröße: 175 × 175 mm',
+        l_spec_4: '- Sockel: starre Platte 1210 × 510 × 18 mm',
+        l_spec_5: '- Sockelfinish: edler schwarzer Samt',
+        l_spec_6: '- Fertigung: 3D-Druck, PLA-Material',
+        l_spec_7: '- Abgebildeter Bereich: 20 × 60 km',
+        l_spec_8: '- Umfang: gesamtes geografisches Tatra-Gebiet mit leichter Reserve',
+        shipping_included: 'VERSAND INKLUSIVE',
+        price_label: 'PREIS:',
+        gross_label: 'brutto',
+        contact_heading: 'Kontaktdaten:',
+        phone_prefix: 'Tel.:',
+        email_prefix: 'E-Mail:',
+        form_heading: 'Schnelle Nachricht senden',
+        form_subject: 'Neue Anfrage von PROJEKT TATRY',
+        form_name_label: 'VOR- UND NACHNAME',
+        form_name_ph: 'z. B. Max Mustermann',
+        form_email_label: 'E-MAIL',
+        form_email_ph: 'Deine E-Mail-Adresse',
+        form_phone_label: 'TELEFONNUMMER (OPTIONAL)',
+        form_phone_ph: 'z. B. +49 170 0000000',
+        form_msg_label: 'NACHRICHT',
+        form_msg_ph: 'Guten Tag, ich möchte mich nach dem Reliefmodell erkundigen...',
+        form_submit: 'E-Mail-Nachricht senden',
+        form_sending: 'Wird gesendet...',
+        form_success: 'Vielen Dank! Die Nachricht wurde gesendet. Wir antworten so schnell wie möglich.',
+        form_error: 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder ruf an: 609 779 360.',
+        form_conn_error: 'Verbindungsfehler. Bitte versuche es erneut oder ruf an: 609 779 360.',
+        gallery_s_title: 'Galerie — Tatra S',
+        gallery_l_title: 'Galerie — Tatra L',
+        gallery_all_title: 'Galerie — Projekt Tatry'
+      }
+    };
+
+    let currentLang = 'pl';
+
+    // Dedykowane biblioteki zdjęć dla poszczególnych makiet[cite: 4]
     const galleries = {
       S: {
-        title: 'Galeria — Tatry S',
+        titleKey: 'gallery_s_title',
         images: [
           'S_1.jpg', 'S_2.jpg', 'S_3.jpg', 'S_4.jpg', 'S_5.jpg',
           'S_6.jpg', 'S_7.jpg', 'S_8.jpg', 'S_9.jpg', 'S_10.jpg',
@@ -350,7 +680,7 @@
         ]
       },
       L: {
-        title: 'Galeria — Tatry L',
+        titleKey: 'gallery_l_title',
         images: [
           'L_1.jpg', 'L_2.jpg', 'L_3.jpg', 'L_4.jpg', 'L_5.jpg',
           'L_6.jpg', 'L_7.jpg', 'L_8.jpg', 'L_9.jpg', 'L_10.jpg',
@@ -358,7 +688,7 @@
         ]
       },
       all: {
-        title: 'Galeria — Projekt Tatry',
+        titleKey: 'gallery_all_title',
         images: [
           'L_1.jpg', 'S_1.jpg', 'L_2.jpg', 'S_2.jpg', 'L_3.jpg',
           'S_3.jpg', 'L_4.jpg', 'S_4.jpg', 'L_5.jpg', 'S_5.jpg',
@@ -372,6 +702,118 @@
 
     let currentGalleryKey = 'all';
     let currentGalleryIndex = 0;
+
+    function toggleMobileMenu(forceClose = false) {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('mobileMenuIconOpen');
+      const closeIcon = document.getElementById('mobileMenuIconClose');
+      if (!menu || !btn) return;
+
+      const isHidden = menu.classList.contains('hidden');
+      if (forceClose || !isHidden) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      } else {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      }
+    }
+
+    function closeAllLangMenus() {
+      document.querySelectorAll('.lang-menu').forEach(menu => menu.classList.add('hidden'));
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+      document.querySelectorAll('.lang-chevron').forEach(ch => ch.classList.remove('rotate-180'));
+    }
+
+    function toggleLangMenu(event) {
+      if (event) event.stopPropagation();
+      const switcher = event.currentTarget.closest('.lang-switcher');
+      if (!switcher) return;
+      const menu = switcher.querySelector('.lang-menu');
+      const btn = switcher.querySelector('.lang-btn');
+      const chevron = switcher.querySelector('.lang-chevron');
+      const willOpen = menu.classList.contains('hidden');
+
+      closeAllLangMenus();
+      if (willOpen) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        chevron.classList.add('rotate-180');
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      const dict = TRANSLATIONS[lang];
+
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (dict[key] !== undefined) {
+          el.setAttribute('alt', dict[key]);
+        }
+      });
+
+      const subjectEl = document.getElementById('formSubject');
+      if (subjectEl && dict.form_subject) {
+        subjectEl.value = dict.form_subject;
+      }
+
+      document.querySelectorAll('.lang-current-code').forEach(el => {
+        el.textContent = lang.toUpperCase();
+      });
+
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        if (opt.getAttribute('data-lang') === lang) {
+          opt.classList.add('bg-neutral-800', 'text-white');
+        } else {
+          opt.classList.remove('bg-neutral-800', 'text-white');
+        }
+      });
+
+      const modal = document.getElementById('galleryModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        const galleryData = galleries[currentGalleryKey] || galleries.all;
+        document.getElementById('galleryTitle').textContent = dict[galleryData.titleKey] || 'Galeria';
+      }
+
+      closeAllLangMenus();
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.lang-switcher')) {
+        closeAllLangMenus();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeGallery();
+        closeAllLangMenus();
+        toggleMobileMenu(true);
+      }
+    });
 
     // Automatic Hero Fading Slideshow
     let currentHeroSlide = 0;
@@ -391,20 +833,21 @@
 
       const galleryData = galleries[currentGalleryKey] || galleries.all;
       const images = galleryData.images;
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pl;
 
       const modal = document.getElementById('galleryModal');
       const titleEl = document.getElementById('galleryTitle');
       const activeImg = document.getElementById('galleryActiveImg');
       const thumbsContainer = document.getElementById('galleryThumbnails');
 
-      titleEl.textContent = galleryData.title;
+      titleEl.textContent = dict[galleryData.titleKey] || 'Galeria';
       activeImg.src = images[currentGalleryIndex];
       thumbsContainer.innerHTML = '';
 
       images.forEach((imgUrl, idx) => {
         const thumb = document.createElement('img');
         thumb.src = imgUrl;
-        thumb.className = `w-20 h-14 object-cover rounded-xl cursor-pointer border-2 transition-all flex-shrink-0 ${idx === currentGalleryIndex ? 'border-white scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
+        thumb.className = `w-16 h-12 sm:w-20 sm:h-14 object-cover rounded-xl cursor-pointer border-2 transition-all flex-shrink-0 ${idx === currentGalleryIndex ? 'border-white scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
         thumb.onclick = (e) => {
           e.stopPropagation();
           openGallery(currentGalleryKey, idx);
@@ -414,12 +857,14 @@
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeGallery() {
       const modal = document.getElementById('galleryModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      document.body.style.overflow = '';
     }
 
     function closeGalleryOnBackdrop(e) {
@@ -434,7 +879,7 @@
       const form = event.target;
       const btn = document.getElementById('contactSubmit');
       const result = document.getElementById('contactResult');
-      const defaultText = btn.textContent.trim();
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pl;
 
       function showResult(ok, msg) {
         result.textContent = msg;
@@ -443,7 +888,7 @@
       }
 
       btn.disabled = true;
-      btn.textContent = 'Wysyłanie...';
+      btn.textContent = dict.form_sending;
       result.classList.add('hidden');
 
       try {
@@ -454,18 +899,23 @@
         });
         const data = await response.json();
         if (response.ok && data.success) {
-          showResult(true, 'Dziękujemy! Wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe.');
+          showResult(true, dict.form_success);
           form.reset();
         } else {
-          showResult(false, 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+          showResult(false, dict.form_error);
         }
       } catch (err) {
-        showResult(false, 'Błąd połączenia. Spróbuj ponownie lub zadzwoń: 609 779 360.');
+        showResult(false, dict.form_conn_error);
       } finally {
         btn.disabled = false;
-        btn.textContent = defaultText;
+        btn.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS.pl).form_submit;
       }
     }
+
+    // Inicjalizacja języka przy załadowaniu strony (zawsze polski jako domyślny)
+    (function initLang() {
+      setLanguage('pl');
+    })();
   </script>
 </body>
 </html>
